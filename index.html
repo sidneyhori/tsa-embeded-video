@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>See It In Action | The Sofa Activist - TSA Advisor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-primary: #4d65ff;
+      --color-primary-dark: #3a4fd9;
+      --color-primary-light: #e8ebff;
+      --color-text: #1a1a2e;
+      --color-text-light: #5a5a78;
+      --color-text-muted: #8888a0;
+      --color-background: #ffffff;
+      --color-background-alt: #f7f8fc;
+      --color-background-dark: #1a1a2e;
+      --color-border: #e4e7ed;
+      --color-success: #22c55e;
+      --font-primary: 'Nunito', sans-serif;
+      --font-secondary: 'Inter', sans-serif;
+      --radius: 12px;
+      --radius-lg: 20px;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.1);
+      --shadow-primary: 0 8px 30px rgba(77, 101, 255, 0.25);
+      --transition: all 0.3s ease;
+      --container-max: 1200px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-primary);
+      background: var(--color-background);
+      color: var(--color-text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Navigation */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--color-border);
+      padding: 0 24px;
+    }
+
+    .navbar-inner {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--color-text);
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--color-primary);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-icon svg {
+      width: 24px;
+      height: 24px;
+      fill: white;
+    }
+
+    .logo-text {
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .logo-text span {
+      color: var(--color-primary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-secondary);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--color-text-light);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--color-primary);
+    }
+
+    .nav-cta {
+      background: var(--color-primary);
+      color: white !important;
+      padding: 10px 20px;
+      border-radius: 100px;
+    }
+
+    .nav-cta:hover {
+      background: var(--color-primary-dark);
+      color: white !important;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    .mobile-menu-btn span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--color-text);
+      margin: 6px 0;
+      transition: var(--transition);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 140px 24px 80px;
+      background: linear-gradient(180deg, var(--color-background) 0%, var(--color-background-alt) 100%);
+      text-align: center;
+    }
+
+    .hero-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--color-primary-light);
+      color: var(--color-primary);
+      font-family: var(--font-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+    }
+
+    .hero-badge svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .hero-title {
+      font-size: clamp(36px, 6vw, 56px);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      color: var(--color-text);
+    }
+
+    .hero-title span {
+      color: var(--color-primary);
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-secondary);
+      font-size: 18px;
+      color: var(--color-text-light);
+      max-width: 600px;
+      margin: 0 auto 32px;
+      line-height: 1.7;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--color-primary);
+      color: white;
+      font-family: var(--font-primary);
+      font-size: 16px;
+      font-weight: 700;
+      padding: 16px 32px;
+      border-radius: 100px;
+      text-decoration: none;
+      transition: var(--transition);
+      box-shadow: var(--shadow-primary);
+    }
+
+    .hero-cta:hover {
+      background: var(--color-primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .hero-cta svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Section Base */
+    .section {
+      padding: 100px 24px;
+    }
+
+    .section-alt {
+      background: var(--color-background-alt);
+    }
+
+    .container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .section-label {
+      font-family: var(--font-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-primary);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .section-title {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .section-subtitle {
+      font-family: var(--font-secondary);
+      font-size: 17px;
+      color: var(--color-text-light);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* Videos Section */
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .video-card {
+      background: var(--color-background);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      border: 1px solid var(--color-border);
+    }
+
+    .video-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: transparent;
+    }
+
+    .video-wrapper {
+      position: relative;
+      background: linear-gradient(135deg, #1a1a2e 0%, #2d2d4a 100%);
+      aspect-ratio: 16 / 9;
+    }
+
+    .video-wrapper video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .video-content {
+      padding: 24px;
+    }
+
+    .video-step {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--color-primary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .video-step-num {
+      width: 24px;
+      height: 24px;
+      background: var(--color-primary);
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: 8px;
+    }
+
+    .video-description {
+      font-family: var(--font-secondary);
+      font-size: 15px;
+      color: var(--color-text-light);
+      line-height: 1.6;
+    }
+
+    /* Try Tool Section */
+    .try-section {
+      background: linear-gradient(135deg, var(--color-background-dark) 0%, #2a2a4a 100%);
+      color: white;
+    }
+
+    .try-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .try-content .section-label {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .try-content .section-title {
+      color: white;
+      text-align: left;
+      margin-bottom: 20px;
+    }
+
+    .try-content .section-subtitle {
+      color: rgba(255, 255, 255, 0.7);
+      text-align: left;
+      margin: 0 0 32px 0;
+      max-width: none;
+    }
+
+    .try-features {
+      list-style: none;
+      margin-bottom: 36px;
+    }
+
+    .try-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-family: var(--font-secondary);
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 14px;
+    }
+
+    .try-features svg {
+      width: 20px;
+      height: 20px;
+      color: var(--color-success);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: white;
+      color: var(--color-text);
+      font-family: var(--font-primary);
+      font-size: 16px;
+      font-weight: 700;
+      padding: 16px 32px;
+      border-radius: 100px;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .btn-primary:hover {
+      background: var(--color-primary-light);
+      color: var(--color-primary);
+      transform: translateY(-2px);
+    }
+
+    .btn-primary svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .try-visual {
+      position: relative;
+    }
+
+    .try-mockup {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .mockup-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .mockup-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #e4e7ed;
+    }
+
+    .mockup-dot:nth-child(1) { background: #ff5f57; }
+    .mockup-dot:nth-child(2) { background: #febc2e; }
+    .mockup-dot:nth-child(3) { background: #28c840; }
+
+    .mockup-content {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mockup-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .mockup-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-primary) 100%);
+    }
+
+    .mockup-text {
+      flex: 1;
+    }
+
+    .mockup-text-line {
+      height: 10px;
+      background: var(--color-background-alt);
+      border-radius: 5px;
+      margin-bottom: 6px;
+    }
+
+    .mockup-text-line:last-child {
+      width: 60%;
+      margin-bottom: 0;
+    }
+
+    .mockup-badge {
+      padding: 6px 12px;
+      background: var(--color-primary-light);
+      color: var(--color-primary);
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 100px;
+    }
+
+    /* Report Section */
+    .report-section {
+      background: var(--color-background-alt);
+    }
+
+    .report-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .report-preview {
+      position: relative;
+    }
+
+    .report-card {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-lg);
+      transform: rotate(-2deg);
+      transition: var(--transition);
+    }
+
+    .report-card:hover {
+      transform: rotate(0deg);
+    }
+
+    .report-card-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .report-icon {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .report-icon svg {
+      width: 28px;
+      height: 28px;
+      color: white;
+    }
+
+    .report-card-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: 4px;
+    }
+
+    .report-card-subtitle {
+      font-family: var(--font-secondary);
+      font-size: 13px;
+      color: var(--color-text-muted);
+    }
+
+    .report-preview-content {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .report-preview-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .report-preview-row:last-child {
+      border-bottom: none;
+    }
+
+    .report-preview-label {
+      font-family: var(--font-secondary);
+      font-size: 14px;
+      color: var(--color-text-light);
+    }
+
+    .report-preview-value {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--color-text);
+    }
+
+    .report-preview-bar {
+      width: 120px;
+      height: 8px;
+      background: var(--color-background-alt);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .report-preview-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--color-primary) 0%, #8b9dff 100%);
+      border-radius: 4px;
+    }
+
+    .report-content .section-title {
+      text-align: left;
+    }
+
+    .report-content .section-subtitle {
+      text-align: left;
+      margin: 0 0 24px 0;
+      max-width: none;
+    }
+
+    .report-highlights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .report-highlight {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .report-highlight-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--color-primary-light);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .report-highlight-icon svg {
+      width: 18px;
+      height: 18px;
+      color: var(--color-primary);
+    }
+
+    .report-highlight-text {
+      font-family: var(--font-secondary);
+      font-size: 14px;
+      color: var(--color-text-light);
+      line-height: 1.5;
+    }
+
+    .report-highlight-text strong {
+      display: block;
+      color: var(--color-text);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--color-primary);
+      color: white;
+      font-family: var(--font-primary);
+      font-size: 16px;
+      font-weight: 700;
+      padding: 16px 32px;
+      border-radius: 100px;
+      text-decoration: none;
+      transition: var(--transition);
+      box-shadow: var(--shadow-primary);
+    }
+
+    .btn-secondary:hover {
+      background: var(--color-primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--color-background-dark);
+      padding: 60px 24px 32px;
+      color: white;
+    }
+
+    .footer-container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+      gap: 32px;
+    }
+
+    .footer-brand .logo-text {
+      color: white;
+    }
+
+    .footer-tagline {
+      font-family: var(--font-secondary);
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.6);
+      margin-top: 12px;
+      max-width: 280px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 48px;
+    }
+
+    .footer-links-group h4 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: rgba(255, 255, 255, 0.5);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .footer-links-group ul {
+      list-style: none;
+    }
+
+    .footer-links-group a {
+      font-family: var(--font-secondary);
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      display: block;
+      margin-bottom: 10px;
+      transition: var(--transition);
+    }
+
+    .footer-links-group a:hover {
+      color: white;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-copyright {
+      font-family: var(--font-secondary);
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 16px;
+    }
+
+    .footer-social a {
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.7);
+      transition: var(--transition);
+    }
+
+    .footer-social a:hover {
+      background: var(--color-primary);
+      color: white;
+    }
+
+    .footer-social svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Responsive */
+    @media (max-width: 991px) {
+      .videos-grid {
+        grid-template-columns: 1fr;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .try-container,
+      .report-container {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .try-content .section-title,
+      .try-content .section-subtitle,
+      .report-content .section-title,
+      .report-content .section-subtitle {
+        text-align: center;
+      }
+
+      .try-content,
+      .report-content {
+        order: 1;
+      }
+
+      .try-visual,
+      .report-preview {
+        order: 2;
+      }
+
+      .report-highlights {
+        justify-items: center;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        max-width: 320px;
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .navbar-inner {
+        height: 64px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: block;
+      }
+
+      .hero {
+        padding: 120px 20px 60px;
+      }
+
+      .section {
+        padding: 60px 20px;
+      }
+
+      .section-header {
+        margin-bottom: 40px;
+      }
+
+      .report-highlights {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-top {
+        flex-direction: column;
+      }
+
+      .footer-links {
+        flex-direction: column;
+        gap: 32px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="https://sofaactivist.com" class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+          </svg>
+        </div>
+        <span class="logo-text">The Sofa <span>Activist</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="https://sofaactivist.com">Home</a></li>
+        <li><a href="#" class="active">See It In Action</a></li>
+        <li><a href="https://sofaactivist.com/#about">About Us</a></li>
+        <li><a href="https://sofaactivist.com/#contact" class="nav-cta">Contact Us</a></li>
+      </ul>
+      <button class="mobile-menu-btn" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-container">
+      <span class="hero-badge">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/>
+        </svg>
+        For Financial Advisors
+      </span>
+      <h1 class="hero-title">See It <span>In Action</span></h1>
+      <p class="hero-subtitle">Discover how TSA Advisor simplifies sustainability profiling for your clients. Watch the demos, try the platform, and explore a sample report.</p>
+      <a href="#videos" class="hero-cta">
+        Watch the Demos
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- Videos Section -->
+  <section id="videos" class="section">
+    <div class="container">
+      <header class="section-header">
+        <span class="section-label">Quick Demos</span>
+        <h2 class="section-title">Three Steps to Sustainability Insights</h2>
+        <p class="section-subtitle">Watch how easy it is to add clients, send assessments, and manage the entire process from your dashboard.</p>
+      </header>
+
+      <div class="videos-grid">
+        <article class="video-card">
+          <div class="video-wrapper">
+            <video controls preload="metadata">
+              <source src="https://hyqwlxzprgrvtmhnojgw.supabase.co/storage/v1/object/public/videos/Clip%201%20TSA%20Advisor%20-%20Adding%20a%20Client.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+          <div class="video-content">
+            <div class="video-step">
+              <span class="video-step-num">1</span>
+              Step One
+            </div>
+            <h3 class="video-title">Adding a Client</h3>
+            <p class="video-description">Quickly onboard new clients to your dashboard and prepare them for sustainability profiling.</p>
+          </div>
+        </article>
+
+        <article class="video-card">
+          <div class="video-wrapper">
+            <video controls preload="metadata">
+              <source src="https://hyqwlxzprgrvtmhnojgw.supabase.co/storage/v1/object/public/videos/Clip%202%20TSA%20Advisor%20-%20Sending%20Assessment%20Request.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+          <div class="video-content">
+            <div class="video-step">
+              <span class="video-step-num">2</span>
+              Step Two
+            </div>
+            <h3 class="video-title">Sending Assessment Request</h3>
+            <p class="video-description">Send personalised assessment invitations to your clients with just a few clicks.</p>
+          </div>
+        </article>
+
+        <article class="video-card">
+          <div class="video-wrapper">
+            <video controls preload="metadata">
+              <source src="https://hyqwlxzprgrvtmhnojgw.supabase.co/storage/v1/object/public/videos/Clip%203%20TSA%20Advisor%20%20-%20Managing%20the%20Process.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+          <div class="video-content">
+            <div class="video-step">
+              <span class="video-step-num">3</span>
+              Step Three
+            </div>
+            <h3 class="video-title">Managing the Process</h3>
+            <p class="video-description">Track responses, monitor progress, and access detailed sustainability reports for each client.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Try Tool Section -->
+  <section class="section try-section">
+    <div class="container">
+      <div class="try-container">
+        <div class="try-content">
+          <span class="section-label">Test Drive</span>
+          <h2 class="section-title">Ready to Try It Yourself?</h2>
+          <p class="section-subtitle">Experience the full power of TSA Advisor. Create your account and start profiling your clients' sustainability preferences today.</p>
+
+          <ul class="try-features">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              AI-powered sustainability profiling across 5 main categories
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              Detailed segmentation into 30+ sub-categories
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              Actionable reports for informed investment advice
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              Easy client management dashboard
+            </li>
+          </ul>
+
+          <a href="https://advisor.sofaactivist.com/" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            Launch TSA Advisor
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </a>
+        </div>
+
+        <div class="try-visual">
+          <div class="try-mockup">
+            <div class="mockup-header">
+              <span class="mockup-dot"></span>
+              <span class="mockup-dot"></span>
+              <span class="mockup-dot"></span>
+            </div>
+            <div class="mockup-content">
+              <div class="mockup-row">
+                <div class="mockup-avatar"></div>
+                <div class="mockup-text">
+                  <div class="mockup-text-line"></div>
+                  <div class="mockup-text-line"></div>
+                </div>
+                <span class="mockup-badge">Completed</span>
+              </div>
+              <div class="mockup-row">
+                <div class="mockup-avatar" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);"></div>
+                <div class="mockup-text">
+                  <div class="mockup-text-line"></div>
+                  <div class="mockup-text-line"></div>
+                </div>
+                <span class="mockup-badge" style="background: #fff3cd; color: #856404;">Pending</span>
+              </div>
+              <div class="mockup-row">
+                <div class="mockup-avatar" style="background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);"></div>
+                <div class="mockup-text">
+                  <div class="mockup-text-line"></div>
+                  <div class="mockup-text-line"></div>
+                </div>
+                <span class="mockup-badge">Completed</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Report Section -->
+  <section class="section report-section">
+    <div class="container">
+      <div class="report-container">
+        <div class="report-preview">
+          <div class="report-card">
+            <div class="report-card-header">
+              <div class="report-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                  <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h4 class="report-card-title">Sustainability Profile Report</h4>
+                <p class="report-card-subtitle">Sample Client Assessment</p>
+              </div>
+            </div>
+            <div class="report-preview-content">
+              <div class="report-preview-row">
+                <span class="report-preview-label">Environmental</span>
+                <div class="report-preview-bar">
+                  <div class="report-preview-bar-fill" style="width: 85%;"></div>
+                </div>
+              </div>
+              <div class="report-preview-row">
+                <span class="report-preview-label">Social Impact</span>
+                <div class="report-preview-bar">
+                  <div class="report-preview-bar-fill" style="width: 72%;"></div>
+                </div>
+              </div>
+              <div class="report-preview-row">
+                <span class="report-preview-label">Governance</span>
+                <div class="report-preview-bar">
+                  <div class="report-preview-bar-fill" style="width: 68%;"></div>
+                </div>
+              </div>
+              <div class="report-preview-row">
+                <span class="report-preview-label">Risk Tolerance</span>
+                <span class="report-preview-value">Moderate</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="report-content">
+          <span class="section-label">Sample Report</span>
+          <h2 class="section-title">See What Your Clients Will Receive</h2>
+          <p class="section-subtitle">Our comprehensive sustainability profile reports give you and your clients clear, actionable insights into their investment preferences.</p>
+
+          <div class="report-highlights">
+            <div class="report-highlight">
+              <div class="report-highlight-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                </svg>
+              </div>
+              <div class="report-highlight-text">
+                <strong>5 Main Categories</strong>
+                Comprehensive ESG breakdown
+              </div>
+            </div>
+            <div class="report-highlight">
+              <div class="report-highlight-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="20" x2="18" y2="10"></line>
+                  <line x1="12" y1="20" x2="12" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+              </div>
+              <div class="report-highlight-text">
+                <strong>30+ Sub-categories</strong>
+                Detailed preference segmentation
+              </div>
+            </div>
+            <div class="report-highlight">
+              <div class="report-highlight-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <div class="report-highlight-text">
+                <strong>AI-Generated</strong>
+                Instant, accurate insights
+              </div>
+            </div>
+            <div class="report-highlight">
+              <div class="report-highlight-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+              </div>
+              <div class="report-highlight-text">
+                <strong>Actionable</strong>
+                Clear recommendations
+              </div>
+            </div>
+          </div>
+
+          <a href="https://hyqwlxzprgrvtmhnojgw.supabase.co/storage/v1/object/public/sofa-public/TSA%20Report%20Sample.pdf" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            View Sample Report
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="https://sofaactivist.com" class="logo">
+            <div class="logo-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+              </svg>
+            </div>
+            <span class="logo-text">The Sofa <span>Activist</span></span>
+          </a>
+          <p class="footer-tagline">Bringing sustainability preferences and investment advice together.</p>
+        </div>
+
+        <div class="footer-links">
+          <div class="footer-links-group">
+            <h4>Platform</h4>
+            <ul>
+              <li><a href="https://advisor.sofaactivist.com/" target="_blank">TSA Advisor</a></li>
+              <li><a href="#">TSA Assessment</a></li>
+              <li><a href="#">See It In Action</a></li>
+            </ul>
+          </div>
+          <div class="footer-links-group">
+            <h4>Company</h4>
+            <ul>
+              <li><a href="https://sofaactivist.com/#about">About Us</a></li>
+              <li><a href="https://sofaactivist.com/#contact">Contact</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">&copy; 2024 The Sofa Activist. All rights reserved.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
